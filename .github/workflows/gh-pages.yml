@@ -30,6 +30,8 @@ defaults:
 jobs:
   # Build job
   build:
+    # The demo content and Pages deployment belong to the upstream repository.
+    if: github.repository == 'adityatelange/hugo-PaperMod'
     permissions:
       contents: read
     runs-on: ubuntu-latest
