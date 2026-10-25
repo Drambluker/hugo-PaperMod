@@ -1,3 +1,10 @@
+{{- define "pagination" }}
+{{- if not (and site.Params.profileMode.enabled .IsHome) }}
+  {{- $paginator := partial "pagination.html" . }}
+  {{- .Store.Set "paperModHasPaginator" true }}
+{{- end }}
+{{- end }}
+
 {{- define "main" }}
 
 {{- if (and site.Params.profileMode.enabled .IsHome) }}
@@ -38,14 +45,7 @@
 </div>
 {{- end }}
 
-{{- $pages := union .RegularPages .Sections }}
-
-{{- if .IsHome }}
-{{- $pages = partialCached "templates/_funcs/main-section-pages.html" . site.Language.Lang }}
-{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true"  }}
-{{- end }}
-
-{{- $paginator := .Paginate $pages }}
+{{- $paginator := partial "pagination.html" . }}
 
 {{- if and .IsHome site.Params.homeInfoParams (eq $paginator.PageNumber 1) }}
 {{- partial "home_info.html" . }}

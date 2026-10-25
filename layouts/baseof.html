@@ -12,6 +12,10 @@
 <html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}" data-theme="auto">
 {{- end }}
 
+{{- /* Reset per output render: Page.Store is shared by all output formats. */}}
+{{- .Store.Set "paperModHasPaginator" false }}
+{{- block "pagination" . }}{{ end }}
+
 <head>
     {{- partial "head.html" . }}
 </head>

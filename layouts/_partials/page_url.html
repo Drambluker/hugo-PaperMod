@@ -1,0 +1,7 @@
+{{- $url := .Permalink -}}
+{{- /* Only list.html opts in; never initialize pagination on other layouts.
+     Read the current pager on each render, not from a cached page URL. */ -}}
+{{- if .Store.Get "paperModHasPaginator" -}}
+  {{- $url = .Paginator.URL | absURL -}}
+{{- end -}}
+{{- return $url -}}

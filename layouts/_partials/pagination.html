@@ -1,0 +1,7 @@
+{{- /* Share the exact collection between head initialization and list rendering. */ -}}
+{{- $pages := union .RegularPages .Sections -}}
+{{- if .IsHome -}}
+  {{- $pages = partialCached "templates/_funcs/main-section-pages.html" . site.Language.Lang -}}
+  {{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" -}}
+{{- end -}}
+{{- return (.Paginate $pages) -}}
