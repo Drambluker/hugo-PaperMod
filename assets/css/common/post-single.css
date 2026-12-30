@@ -68,6 +68,8 @@ details.toc {
 }
 
 details.toc summary {
+    min-height: 44px;
+    scroll-margin-block-start: 1rem;
     padding: 0.3rem 1.2rem;
     border-radius: var(--radius);
 }
@@ -132,12 +134,28 @@ details li ul {
     justify-content: center;
 }
 
+a.post-banner {
+    min-height: 44px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+a.post-banner > svg {
+    flex-shrink: 0;
+}
+
+a.post-banner:focus-visible,
+details.toc summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
 .post-banner:active {
     transform: scale(0.96);
 }
 
 .post-banner > svg {
-    margin-right: .5rem;
+    margin-inline-end: .5rem;
 }
 
 .post-footer {

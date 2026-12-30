@@ -68,6 +68,24 @@
 
 ---
 
+## Navigation and site extensions
+
+With `ShowToc` enabled, use `#toc` to navigate to the table of contents.
+Reserve the `toc` ID in your content and custom templates.
+
+Override these partials in your site's `layouts/_partials/` directory.
+
+| Partial | Purpose |
+| --- | --- |
+| `extend_before_post_content.html` | Insert content between the table of contents and the article body. |
+| `extend_post_content.html` | Insert content after the article body. |
+| `footer_content.html` | Customize the site footer. Use site-wide values because the footer is cached. |
+
+Both post partials receive the current page.
+
+When the reader switches themes, `window` emits `theme-changed`
+with `event.detail.theme` set to `light` or `dark`.
+
 ## Performance ☄️
 
 PaperMod consistently scores near-perfect results on [Pagespeed Insights](https://pagespeed.web.dev/report?url=https://adityatelange.github.io/hugo-PaperMod/).
